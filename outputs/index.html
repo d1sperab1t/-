@@ -86,7 +86,7 @@
       min-height: min(900px, 100svh);
       overflow: hidden;
       background: var(--ink) url("assets/hero-paraglider.jpg") 38% 52% / cover no-repeat;
-      color: var(--paper);
+      color: #10262a;
     }
 
     .hero-cover::before {
@@ -94,9 +94,7 @@
       z-index: -1;
       inset: 0;
       content: "";
-      background:
-        linear-gradient(90deg, rgba(4, 11, 14, 0.94) 0%, rgba(4, 11, 14, 0.76) 39%, rgba(4, 11, 14, 0.22) 72%, rgba(4, 11, 14, 0.26) 100%),
-        linear-gradient(0deg, rgba(4, 11, 14, 0.74) 0%, transparent 55%);
+      display: none;
     }
 
     .hero-cover .page-shell {
@@ -121,7 +119,7 @@
 
     .hero-masthead {
       padding-bottom: 1rem;
-      border-bottom: 1px solid rgba(241, 238, 229, 0.52);
+      border-bottom: 1px solid rgba(16, 38, 42, 0.44);
     }
 
     .hero-masthead p,
@@ -143,15 +141,15 @@
 
     .hero-title-block .eyebrow {
       margin-bottom: 1.25rem;
-      color: #e59a9a;
+      color: #9e3037;
     }
 
     .hero-cover h1 {
       margin: 0;
-      font-size: clamp(4.5rem, 8.4vw, 8rem);
+      font-size: clamp(4.1rem, 7.4vw, 7.1rem);
       font-weight: 500;
-      letter-spacing: -0.12em;
-      line-height: 0.8;
+      letter-spacing: -0.075em;
+      line-height: 0.92;
     }
 
     .hero-cover h1 span {
@@ -165,7 +163,7 @@
     .hero-lede {
       max-width: 27rem;
       margin: 1.75rem 0 0;
-      color: #d5d6d0;
+      color: #163539;
       font-size: 1.08rem;
       line-height: 1.85;
     }
@@ -173,18 +171,18 @@
     .hero-dossier {
       padding: 1.6rem 1.5rem 1.45rem;
       border: 1px solid rgba(236, 84, 80, 0.66);
-      background: rgba(7, 12, 14, 0.68);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+      background: rgba(243, 240, 229, 0.86);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.74);
       backdrop-filter: blur(4px);
     }
 
     .hero-dossier .micro-label {
-      color: #e8abaa;
+      color: #a23d43;
     }
 
     .hero-dossier h2 {
       margin: 1.25rem 0 0.85rem;
-      color: var(--paper);
+      color: #152825;
       font-size: 1.7rem;
       font-weight: 500;
       letter-spacing: -0.06em;
@@ -195,7 +193,7 @@
       margin: 0;
       padding-bottom: 1.1rem;
       border-bottom: 1px solid rgba(236, 84, 80, 0.34);
-      color: #c8cfca;
+      color: #45524e;
       font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 0.82rem;
       line-height: 1.75;
@@ -203,7 +201,7 @@
 
     .dossier-meta {
       margin: 1.1rem 0 0;
-      color: #d9ddd7;
+      color: #33423e;
       font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 0.76rem;
       line-height: 1.8;
@@ -220,8 +218,8 @@
     .hero-folio {
       align-items: end;
       padding-top: 1rem;
-      border-top: 1px solid rgba(241, 238, 229, 0.52);
-      color: #ded9cd;
+      border-top: 1px solid rgba(16, 38, 42, 0.44);
+      color: #183438;
     }
 
     .hero-folio p:last-child {
@@ -614,11 +612,7 @@
         background-position: 39% 50%;
       }
 
-      .hero-cover::before {
-        background:
-          linear-gradient(90deg, rgba(4, 11, 14, 0.87), rgba(4, 11, 14, 0.18)),
-          linear-gradient(0deg, rgba(4, 11, 14, 0.78), transparent 64%);
-      }
+      .hero-cover::before { display: none; }
 
       .hero-masthead,
       .hero-folio {
@@ -633,7 +627,8 @@
       }
 
       .hero-cover h1 {
-        font-size: clamp(3.4rem, 15vw, 5.6rem);
+        font-size: clamp(3.1rem, 13.5vw, 5rem);
+        line-height: 0.96;
       }
 
       .hero-lede {
