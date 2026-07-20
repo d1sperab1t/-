@@ -313,24 +313,34 @@
       background: #e4e0d5;
     }
 
-    .identity-rows {
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .identity-row {
+    .identity-credentials {
       display: grid;
-      grid-template-columns: 9rem minmax(17rem, 1.1fr) minmax(16rem, 1fr) 6rem;
-      align-items: baseline;
-      gap: 2rem;
-      padding-block: 2.25rem;
-      border-top: 1px solid var(--rule);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
     }
 
-    .identity-row:first-child {
-      border-top: 0;
+    .identity-credential {
+      background: var(--paper);
+      padding: clamp(1.5rem, 3vw, 3rem);
     }
 
-    .identity-row .ordinal,
+    .credential-core {
+      min-height: 27rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .credential-partner {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 8rem minmax(0, 1fr) minmax(14rem, .7fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .credential-serial,
     .benefit-row .ordinal {
       color: var(--clay);
       font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -339,28 +349,50 @@
       letter-spacing: 0.14em;
     }
 
-    .identity-row h3 {
+    .identity-credential h3 {
       margin: 0;
-      font-size: clamp(1.4rem, 2.15vw, 2.1rem);
+      font-size: clamp(2rem, 3.1vw, 3.35rem);
       font-weight: 500;
       letter-spacing: -0.055em;
       line-height: 1.08;
     }
 
-    .identity-row p {
+    .credential-partner h3 {
+      font-size: clamp(1.6rem, 2.3vw, 2.45rem);
+    }
+
+    .credential-description {
       margin: 0;
       color: var(--moss);
       line-height: 1.75;
     }
 
-    .identity-row abbr {
-      justify-self: end;
+    .credential-issuer {
+      display: block;
       color: var(--moss);
       font-family: Arial, sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-decoration: none;
+    }
+
+    .credential-core .credential-issuer {
+      margin-top: auto;
+      padding-top: 3rem;
+    }
+
+    .credential-certification {
+      margin: 1rem 0 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      color: var(--moss);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.5;
+      text-transform: uppercase;
     }
 
     .benefit-ledger {
@@ -617,7 +649,6 @@
       .section-head,
       .intro-manifesto,
       .route-path,
-      .identity-row,
       .benefit-row,
       .value-layout,
       .application-layout,
@@ -727,14 +758,30 @@
         margin-top: 2rem;
       }
 
-      .identity-row,
+      .identity-credentials {
+        grid-template-columns: 1fr;
+      }
+
+      .credential-core,
+      .credential-partner {
+        min-height: auto;
+        grid-column: auto;
+        display: flex;
+      }
+
+      .credential-partner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
       .benefit-row {
         gap: 1rem;
         padding-block: 2rem;
       }
 
-      .identity-row abbr {
-        justify-self: start;
+      .credential-core .credential-issuer {
+        margin-top: 2.5rem;
+        padding-top: 0;
       }
 
       .value-layout {
@@ -836,24 +883,26 @@
           <p class="section-index">02 / IDENTITY</p>
           <h2 id="identity-title">不只是参与者，而是共同发起人。</h2>
         </div>
-        <div class="identity-rows">
-          <article class="identity-row">
-            <span class="ordinal">01 / CORE</span>
+        <div class="identity-credentials">
+          <article class="identity-credential credential-core">
+            <span class="credential-serial">01 / CORE</span>
             <h3>Double Young<br>城市体校联合创始人</h3>
-            <p>进入城市运动、体验与社群共建网络。</p>
-            <abbr title="Double Young">DY</abbr>
+            <p class="credential-description">作为城市运动、体验与社群共建网络的联合发起人，持续连接年轻人的热爱与行动。</p>
+            <abbr class="credential-issuer" title="Double Young">DY</abbr>
+            <p class="credential-certification">Certified core identity / Double Young</p>
           </article>
-          <article class="identity-row">
-            <span class="ordinal">02 / CORE</span>
+          <article class="identity-credential credential-core">
+            <span class="credential-serial">02 / CORE</span>
             <h3>「莫沃斯『记路家』联合发起人」</h3>
-            <p>参与路线、内容、活动与品牌生态的共同发起。</p>
-            <abbr title="莫沃斯">MW</abbr>
+            <p class="credential-description">参与路线、内容、活动与品牌生态的共同发起，把每一次出发变成可以分享的故事。</p>
+            <abbr class="credential-issuer" title="莫沃斯">MW</abbr>
+            <p class="credential-certification">Certified core identity / 莫沃斯</p>
           </article>
-          <article class="identity-row">
-            <span class="ordinal">03 / PARTNER</span>
+          <article class="identity-credential credential-partner">
+            <span class="credential-serial">03 / PARTNER</span>
             <h3>专属赛事品牌代言人</h3>
-            <p>获得博主代理、品牌合作与赛事内容共创机会。</p>
-            <abbr title="Brand Partner">BP</abbr>
+            <p class="credential-description">获得博主代理、品牌合作与赛事内容共创机会。</p>
+            <abbr class="credential-issuer" title="Brand Partner">BP</abbr>
           </article>
         </div>
       </div>
