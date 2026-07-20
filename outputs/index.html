@@ -74,7 +74,7 @@
     .section-head h2 {
       margin: 0;
       max-width: 14ch;
-      font-size: clamp(2.5rem, 5vw, 5.25rem);
+      font-size: clamp(2rem, 3.5vw, 3.75rem);
       font-weight: 500;
       letter-spacing: -0.07em;
       line-height: 0.98;
@@ -125,6 +125,28 @@
     .hero-masthead p,
     .hero-folio p {
       margin: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 1.25rem;
+    }
+
+    .site-nav a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--signal);
+    }
+
+    .site-nav a:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 4px;
     }
 
     .hero-stage {
@@ -244,7 +266,7 @@
     .manifesto-copy {
       margin: 0;
       max-width: 18ch;
-      font-size: clamp(2.5rem, 5.5vw, 5.75rem);
+      font-size: clamp(2.15rem, 4.1vw, 4.25rem);
       font-weight: 500;
       letter-spacing: -0.075em;
       line-height: 1.03;
@@ -319,7 +341,7 @@
 
     .identity-row h3 {
       margin: 0;
-      font-size: clamp(1.55rem, 2.7vw, 2.65rem);
+      font-size: clamp(1.4rem, 2.15vw, 2.1rem);
       font-weight: 500;
       letter-spacing: -0.055em;
       line-height: 1.08;
@@ -363,7 +385,7 @@
 
     .benefit-row h3 {
       margin: 0 0 0.75rem;
-      font-size: 1.65rem;
+      font-size: 1.4rem;
       font-weight: 500;
       letter-spacing: -0.045em;
       line-height: 1.1;
@@ -475,7 +497,7 @@
     .application-copy h2 {
       margin: 0 0 2rem;
       max-width: 11ch;
-      font-size: clamp(2.75rem, 5vw, 5.4rem);
+      font-size: clamp(2.15rem, 3.6vw, 3.8rem);
       font-weight: 500;
       letter-spacing: -0.075em;
       line-height: 0.98;
@@ -620,6 +642,16 @@
         font-size: 0.58rem;
       }
 
+      .hero-masthead {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .site-nav {
+        justify-content: flex-start;
+        gap: 0.85rem;
+      }
+
       .hero-stage {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -744,7 +776,13 @@
       <div class="page-shell">
         <div class="hero-masthead">
           <p>DOUBLE YOUNG × 莫沃斯</p>
-          <p>野外刊物 / FIELD NOTES</p>
+          <nav class="site-nav" aria-label="页面导航">
+            <a href="#about">计划</a>
+            <a href="#identities">身份</a>
+            <a href="#benefits">权益</a>
+            <a href="#value">价值</a>
+            <a href="#apply">申请</a>
+          </nav>
         </div>
         <div class="hero-stage">
           <div class="hero-title-block">
@@ -766,7 +804,7 @@
       </div>
     </header>
 
-    <section class="editorial-intro" aria-labelledby="intro-title">
+    <section class="editorial-intro" id="about" aria-labelledby="intro-title">
       <div class="page-shell">
         <div class="intro-manifesto">
           <p class="section-index">01 / WHY HERE</p>
@@ -792,7 +830,7 @@
       </div>
     </section>
 
-    <section class="identity-ledger" aria-labelledby="identity-title">
+    <section class="identity-ledger" id="identities" aria-labelledby="identity-title">
       <div class="page-shell">
         <div class="section-head">
           <p class="section-index">02 / IDENTITY</p>
@@ -821,7 +859,7 @@
       </div>
     </section>
 
-    <section class="benefit-ledger" aria-labelledby="benefit-title">
+    <section class="benefit-ledger" id="benefits" aria-labelledby="benefit-title">
       <div class="page-shell">
         <div class="section-head">
           <p class="section-index">03 / BENEFITS</p>
@@ -877,7 +915,7 @@
       </div>
     </section>
 
-    <section class="value-spread" aria-labelledby="value-title">
+    <section class="value-spread" id="value" aria-labelledby="value-title">
       <div class="page-shell value-layout">
         <div class="value-total">
           <p class="section-index">04 / VALUE</p>
@@ -906,7 +944,7 @@
       </div>
     </section>
 
-    <section class="application-spread" aria-labelledby="application-title">
+    <section class="application-spread" id="apply" aria-labelledby="application-title">
       <div class="page-shell application-layout">
         <p class="section-index">05 / APPLY</p>
         <div class="application-copy">

@@ -9,5 +9,6 @@ test("editorial poster retains the confirmed program terms", async () => {
   assert.match(html, /¥12,800/);
   assert.match(html, /¥1,280/);
   assert.match(html, /全年不限次免费参加/);
-  assert.match(html, /野外刊物/);
+assert.match(html, /跨界成长计划/);
+assert.match(html, /site-nav/);
 });
