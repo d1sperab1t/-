@@ -11,6 +11,7 @@
       --ink: #18231e;
       --moss: #465c45;
       --clay: #a95031;
+      --signal: #ec5450;
       --rule: rgba(24, 35, 30, 0.25);
     }
 
@@ -94,8 +95,8 @@
       inset: 0;
       content: "";
       background:
-        linear-gradient(90deg, rgba(8, 21, 25, 0.88) 0%, rgba(8, 21, 25, 0.59) 34%, rgba(8, 21, 25, 0.12) 70%, rgba(8, 21, 25, 0.03) 100%),
-        linear-gradient(0deg, rgba(8, 21, 25, 0.66) 0%, transparent 52%);
+        linear-gradient(90deg, rgba(4, 11, 14, 0.94) 0%, rgba(4, 11, 14, 0.76) 39%, rgba(4, 11, 14, 0.22) 72%, rgba(4, 11, 14, 0.26) 100%),
+        linear-gradient(0deg, rgba(4, 11, 14, 0.74) 0%, transparent 55%);
     }
 
     .hero-cover .page-shell {
@@ -128,40 +129,92 @@
       margin: 0;
     }
 
+    .hero-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
+      align-items: end;
+      gap: clamp(2rem, 8vw, 8rem);
+      margin-block: auto 3rem;
+    }
+
     .hero-title-block {
-      margin-block: auto 4rem;
+      max-width: 35rem;
     }
 
     .hero-title-block .eyebrow {
       margin-bottom: 1.25rem;
-      color: #e6d9bd;
+      color: #e59a9a;
     }
 
     .hero-cover h1 {
       margin: 0;
-      font-size: clamp(5rem, 11vw, 10rem);
+      font-size: clamp(4.5rem, 8.4vw, 8rem);
       font-weight: 500;
-      letter-spacing: -0.1em;
-      line-height: 0.78;
+      letter-spacing: -0.12em;
+      line-height: 0.8;
     }
 
     .hero-cover h1 span {
       display: block;
     }
 
-    .hero-cover h1 span + span {
-      margin-left: 0.55em;
+    .hero-cover h1 .title-accent {
+      color: var(--signal);
     }
 
-    .plan-label {
-      width: fit-content;
-      margin: 2.5rem 0 0 0.4rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(241, 238, 229, 0.62);
+    .hero-lede {
+      max-width: 27rem;
+      margin: 1.75rem 0 0;
+      color: #d5d6d0;
+      font-size: 1.08rem;
+      line-height: 1.85;
+    }
+
+    .hero-dossier {
+      padding: 1.6rem 1.5rem 1.45rem;
+      border: 1px solid rgba(236, 84, 80, 0.66);
+      background: rgba(7, 12, 14, 0.68);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-dossier .micro-label {
+      color: #e8abaa;
+    }
+
+    .hero-dossier h2 {
+      margin: 1.25rem 0 0.85rem;
+      color: var(--paper);
+      font-size: 1.7rem;
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 1.3;
+    }
+
+    .hero-dossier > p:not(.micro-label) {
+      margin: 0;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(236, 84, 80, 0.34);
+      color: #c8cfca;
       font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
+      line-height: 1.75;
+    }
+
+    .dossier-meta {
+      margin: 1.1rem 0 0;
+      color: #d9ddd7;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.76rem;
+      line-height: 1.8;
+    }
+
+    .dossier-meta strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--signal);
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
     }
 
     .hero-folio {
@@ -563,8 +616,8 @@
 
       .hero-cover::before {
         background:
-          linear-gradient(90deg, rgba(8, 21, 25, 0.84), rgba(8, 21, 25, 0.14)),
-          linear-gradient(0deg, rgba(8, 21, 25, 0.72), transparent 64%);
+          linear-gradient(90deg, rgba(4, 11, 14, 0.87), rgba(4, 11, 14, 0.18)),
+          linear-gradient(0deg, rgba(4, 11, 14, 0.78), transparent 64%);
       }
 
       .hero-masthead,
@@ -573,21 +626,24 @@
         font-size: 0.58rem;
       }
 
-      .hero-title-block {
-        margin-bottom: 2.5rem;
+      .hero-stage {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-block: auto 2rem;
       }
 
       .hero-cover h1 {
         font-size: clamp(3.4rem, 15vw, 5.6rem);
       }
 
-      .hero-cover h1 span + span {
-        margin-left: 0.28em;
+      .hero-lede {
+        margin-top: 1.25rem;
+        font-size: 0.94rem;
       }
 
-      .plan-label {
-        margin-top: 2rem;
-        font-size: 0.72rem;
+      .hero-dossier {
+        max-width: 22rem;
+        padding: 1.15rem;
       }
 
       .hero-folio {
@@ -695,10 +751,18 @@
           <p>DOUBLE YOUNG × 莫沃斯</p>
           <p>野外刊物 / FIELD NOTES</p>
         </div>
-        <div class="hero-title-block">
-          <p class="eyebrow">Cross-Boundary Growth Program</p>
-          <h1 id="page-title"><span>从山野</span><span>到城市</span></h1>
-          <p class="plan-label">跨界成长计划</p>
+        <div class="hero-stage">
+          <div class="hero-title-block">
+            <p class="eyebrow">Wilderness Experience / Creator Growth / City Return</p>
+            <h1 id="page-title"><span>从山野</span><span>到城市，</span><span class="title-accent">跨界成长</span><span>重新发生。</span></h1>
+            <p class="hero-lede">把体验、成长、内容与连接重新编排，让每一次出发，都成为回到城市的新身份。</p>
+          </div>
+          <aside class="hero-dossier" aria-label="跨界成长计划简介">
+            <p class="micro-label">01 — Cross-Border Growth</p>
+            <h2>不止是一次出发，<br>而是一条新的路径。</h2>
+            <p>从山野获得真实体验、内容素材与成长认证，再将影响力带回城市。</p>
+            <div class="dossier-meta"><strong>¥12,800 / UPGRADE</strong>两大身份 · 五大权益 · 长期共建</div>
+          </aside>
         </div>
         <div class="hero-folio">
           <p>ISSUE 01 · 2026 / RECRUITMENT</p>
