@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从山野到城市｜跨界成长计划</title>
+  <meta name="description" content="Double Young × 莫沃斯跨界成长计划：从城市出发，在山野获得体验、成长与素材，再将影响力带回城市。">
+  <style>
+    :root {
+      --paper: #f1eee5;
+      --ink: #18231e;
+      --moss: #465c45;
+      --clay: #a95031;
+      --rule: rgba(24, 35, 30, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", serif;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      align-items: start;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-index,
+    .eyebrow,
+    .micro-label {
+      margin: 0;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .section-index {
+      color: var(--clay);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      max-width: 14ch;
+      font-size: clamp(2.5rem, 5vw, 5.25rem);
+      font-weight: 500;
+      letter-spacing: -0.07em;
+      line-height: 0.98;
+    }
+
+    .hero-cover {
+      position: relative;
+      isolation: isolate;
+      min-height: min(900px, 100svh);
+      overflow: hidden;
+      background: var(--ink) url("assets/hero-mountain.jpg") 50% 58% / cover no-repeat;
+      color: var(--paper);
+    }
+
+    .hero-cover::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(9, 17, 13, 0.9) 0%, rgba(9, 17, 13, 0.66) 35%, rgba(9, 17, 13, 0.18) 72%, rgba(9, 17, 13, 0.08) 100%),
+        linear-gradient(0deg, rgba(9, 17, 13, 0.68) 0%, transparent 48%);
+    }
+
+    .hero-cover .page-shell {
+      min-height: min(900px, 100svh);
+      display: flex;
+      flex-direction: column;
+      padding-block: 2rem;
+    }
+
+    .hero-masthead,
+    .hero-folio {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .hero-masthead {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(241, 238, 229, 0.52);
+    }
+
+    .hero-masthead p,
+    .hero-folio p {
+      margin: 0;
+    }
+
+    .hero-title-block {
+      margin-block: auto 4rem;
+    }
+
+    .hero-title-block .eyebrow {
+      margin-bottom: 1.25rem;
+      color: #e6d9bd;
+    }
+
+    .hero-cover h1 {
+      margin: 0;
+      font-size: clamp(5rem, 11vw, 10rem);
+      font-weight: 500;
+      letter-spacing: -0.1em;
+      line-height: 0.78;
+    }
+
+    .hero-cover h1 span {
+      display: block;
+    }
+
+    .hero-cover h1 span + span {
+      margin-left: 0.55em;
+    }
+
+    .plan-label {
+      width: fit-content;
+      margin: 2.5rem 0 0 0.4rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(241, 238, 229, 0.62);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+
+    .hero-folio {
+      align-items: end;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(241, 238, 229, 0.52);
+      color: #ded9cd;
+    }
+
+    .hero-folio p:last-child {
+      max-width: 22rem;
+      text-align: right;
+    }
+
+    .editorial-intro {
+      padding-block: 8rem 9rem;
+    }
+
+    .intro-manifesto {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      padding-bottom: 5rem;
+    }
+
+    .intro-manifesto .section-index {
+      padding-top: 0.65rem;
+    }
+
+    .manifesto-copy {
+      margin: 0;
+      max-width: 18ch;
+      font-size: clamp(2.5rem, 5.5vw, 5.75rem);
+      font-weight: 500;
+      letter-spacing: -0.075em;
+      line-height: 1.03;
+    }
+
+    .route-path {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .route-stage {
+      min-height: 15rem;
+      padding: 1.5rem 2rem 1.5rem 0;
+    }
+
+    .route-stage + .route-stage {
+      padding-left: 2rem;
+      border-left: 1px solid var(--rule);
+    }
+
+    .route-stage .micro-label {
+      color: var(--clay);
+    }
+
+    .route-stage h3 {
+      margin: 4.75rem 0 0.75rem;
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .route-stage p:last-child {
+      max-width: 24ch;
+      margin-bottom: 0;
+      color: var(--moss);
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .identity-ledger {
+      padding-block: 8rem;
+      background: #e4e0d5;
+    }
+
+    .identity-rows {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .identity-row {
+      display: grid;
+      grid-template-columns: 9rem minmax(17rem, 1.1fr) minmax(16rem, 1fr) 6rem;
+      align-items: baseline;
+      gap: 2rem;
+      padding-block: 2.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .identity-row:first-child {
+      border-top: 0;
+    }
+
+    .identity-row .ordinal,
+    .benefit-row .ordinal {
+      color: var(--clay);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .identity-row h3 {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.7vw, 2.65rem);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      line-height: 1.08;
+    }
+
+    .identity-row p {
+      margin: 0;
+      color: var(--moss);
+      line-height: 1.75;
+    }
+
+    .identity-row abbr {
+      justify-self: end;
+      color: var(--moss);
+      font-family: Arial, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .benefit-ledger {
+      padding-block: 9rem;
+    }
+
+    .benefit-rows {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .benefit-row {
+      display: grid;
+      grid-template-columns: 6rem minmax(16rem, 0.85fr) minmax(22rem, 1.35fr) minmax(13rem, 0.7fr);
+      gap: 2rem;
+      padding-block: 2.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .benefit-row:first-child {
+      border-top: 0;
+    }
+
+    .benefit-row h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+
+    .benefit-lead,
+    .benefit-description,
+    .benefit-note {
+      margin-bottom: 0;
+      line-height: 1.75;
+    }
+
+    .benefit-lead {
+      color: var(--clay);
+      font-size: 0.86rem;
+    }
+
+    .benefit-description {
+      font-size: 0.96rem;
+    }
+
+    .benefit-note {
+      color: var(--moss);
+      font-size: 0.78rem;
+    }
+
+    .value-spread {
+      padding-block: 8rem;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .value-spread .section-index {
+      color: #c87957;
+    }
+
+    .value-layout {
+      display: grid;
+      grid-template-columns: minmax(20rem, 0.85fr) minmax(28rem, 1.15fr);
+      gap: 8%;
+      align-items: end;
+    }
+
+    .value-total .eyebrow {
+      margin-bottom: 1.5rem;
+      color: #baa996;
+    }
+
+    .value-figure {
+      margin: 0;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: clamp(4.25rem, 9vw, 8.75rem);
+      font-weight: 700;
+      letter-spacing: -0.085em;
+      line-height: 0.88;
+      white-space: nowrap;
+    }
+
+    .value-caption {
+      margin: 1.5rem 0 0;
+      color: #c6bfb2;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .value-list {
+      margin: 0;
+      border-top: 1px solid rgba(241, 238, 229, 0.32);
+    }
+
+    .value-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid rgba(241, 238, 229, 0.32);
+    }
+
+    .value-item dt,
+    .value-item dd {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .value-item dt {
+      color: #cbc5b9;
+      font-size: 0.88rem;
+    }
+
+    .value-item dd {
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .application-spread {
+      padding-block: 9rem 3rem;
+      background: var(--paper);
+    }
+
+    .application-layout {
+      display: grid;
+      grid-template-columns: 9rem minmax(20rem, 1.1fr) minmax(20rem, 0.9fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .application-copy h2 {
+      margin: 0 0 2rem;
+      max-width: 11ch;
+      font-size: clamp(2.75rem, 5vw, 5.4rem);
+      font-weight: 500;
+      letter-spacing: -0.075em;
+      line-height: 0.98;
+    }
+
+    .application-copy > p {
+      max-width: 29rem;
+      margin-bottom: 0;
+      color: var(--moss);
+      line-height: 1.8;
+    }
+
+    .criteria-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+      list-style: none;
+    }
+
+    .criteria-list li {
+      position: relative;
+      padding: 1.1rem 0 1.1rem 2rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .criteria-list li::before {
+      position: absolute;
+      left: 0;
+      content: "—";
+      color: var(--clay);
+    }
+
+    .application-action {
+      grid-column: 2 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2rem;
+      align-items: end;
+      margin-top: 5rem;
+      padding-block: 2rem;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .application-price {
+      margin: 0;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .application-price span {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--moss);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+    }
+
+    .application-price strong {
+      font-size: clamp(3rem, 6vw, 6rem);
+      letter-spacing: -0.075em;
+      line-height: 0.9;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      min-height: 3.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--ink);
+      background: var(--clay);
+      color: #fffaf0;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .primary-cta::after {
+      content: "↗";
+    }
+
+    .primary-cta:hover {
+      background: var(--ink);
+    }
+
+    .primary-cta:focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 4px;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-top: 1.25rem;
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.11em;
+      line-height: 1.5;
+    }
+
+    .page-footer p {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 720px) {
+      .page-shell {
+        width: min(100% - 32px, 1180px);
+      }
+
+      .section-head,
+      .intro-manifesto,
+      .route-path,
+      .identity-row,
+      .benefit-row,
+      .value-layout,
+      .application-layout,
+      .application-action {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cover,
+      .hero-cover .page-shell {
+        min-height: 720px;
+      }
+
+      .hero-cover {
+        background-position: 61% 50%;
+      }
+
+      .hero-cover::before {
+        background:
+          linear-gradient(90deg, rgba(9, 17, 13, 0.84), rgba(9, 17, 13, 0.18)),
+          linear-gradient(0deg, rgba(9, 17, 13, 0.76), transparent 64%);
+      }
+
+      .hero-masthead,
+      .hero-folio {
+        gap: 1rem;
+        font-size: 0.58rem;
+      }
+
+      .hero-title-block {
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-cover h1 {
+        font-size: clamp(3.4rem, 15vw, 5.6rem);
+      }
+
+      .hero-cover h1 span + span {
+        margin-left: 0.28em;
+      }
+
+      .plan-label {
+        margin-top: 2rem;
+        font-size: 0.72rem;
+      }
+
+      .hero-folio {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .hero-folio p:last-child {
+        max-width: 25rem;
+        text-align: left;
+      }
+
+      .editorial-intro,
+      .identity-ledger,
+      .benefit-ledger,
+      .value-spread {
+        padding-block: 5.5rem;
+      }
+
+      .application-spread {
+        padding-block: 5.5rem 2rem;
+      }
+
+      .section-head,
+      .intro-manifesto {
+        gap: 1.5rem;
+      }
+
+      .section-head h2,
+      .manifesto-copy {
+        max-width: none;
+      }
+
+      .intro-manifesto {
+        padding-bottom: 3.5rem;
+      }
+
+      .intro-manifesto .section-index {
+        padding-top: 0;
+      }
+
+      .route-stage,
+      .route-stage + .route-stage {
+        min-height: auto;
+        padding: 1.5rem 0;
+        border-left: 0;
+      }
+
+      .route-stage + .route-stage {
+        border-top: 1px solid var(--rule);
+      }
+
+      .route-stage h3 {
+        margin-top: 2rem;
+      }
+
+      .identity-row,
+      .benefit-row {
+        gap: 1rem;
+        padding-block: 2rem;
+      }
+
+      .identity-row abbr {
+        justify-self: start;
+      }
+
+      .value-layout {
+        gap: 4rem;
+      }
+
+      .value-figure {
+        white-space: normal;
+      }
+
+      .value-item {
+        gap: 1rem;
+      }
+
+      .application-layout {
+        gap: 2.5rem;
+      }
+
+      .application-action {
+        grid-column: auto;
+        gap: 2.5rem;
+        margin-top: 1rem;
+      }
+
+      .primary-cta {
+        width: 100%;
+      }
+
+      .page-footer {
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero-cover" aria-labelledby="page-title">
+      <div class="page-shell">
+        <div class="hero-masthead">
+          <p>DOUBLE YOUNG × 莫沃斯</p>
+          <p>野外刊物 / FIELD NOTES</p>
+        </div>
+        <div class="hero-title-block">
+          <p class="eyebrow">Cross-Boundary Growth Program</p>
+          <h1 id="page-title"><span>从山野</span><span>到城市</span></h1>
+          <p class="plan-label">跨界成长计划</p>
+        </div>
+        <div class="hero-folio">
+          <p>ISSUE 01 · 2026 / RECRUITMENT</p>
+          <p>为 IP、博主与城市创作者而设<br>在真实行走中获得新的表达与连接</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="editorial-intro" aria-labelledby="intro-title">
+      <div class="page-shell">
+        <div class="intro-manifesto">
+          <p class="section-index">01 / WHY HERE</p>
+          <p class="manifesto-copy" id="intro-title">不是离开城市，而是带着新的身体感受、故事与可能，重新回到城市。</p>
+        </div>
+        <div class="route-path" aria-label="从城市到山野再回到城市的成长路径">
+          <article class="route-stage">
+            <p class="micro-label">01 / CITY</p>
+            <h3>城市出发</h3>
+            <p>保留你的表达、连接与影响力，在熟悉的生活之外寻找新的感受。</p>
+          </article>
+          <article class="route-stage">
+            <p class="micro-label">02 / WILDERNESS</p>
+            <h3>走入山野</h3>
+            <p>用身体打开真实体验，在运动、旅行与文化中积累成长和素材。</p>
+          </article>
+          <article class="route-stage">
+            <p class="micro-label">03 / CITY</p>
+            <h3>回到城市</h3>
+            <p>把一路所得变成内容、合作与新身份，让影响力持续生长。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="identity-ledger" aria-labelledby="identity-title">
+      <div class="page-shell">
+        <div class="section-head">
+          <p class="section-index">02 / IDENTITY</p>
+          <h2 id="identity-title">不只是参与者，而是共同发起人。</h2>
+        </div>
+        <div class="identity-rows">
+          <article class="identity-row">
+            <span class="ordinal">01 / CORE</span>
+            <h3>Double Young<br>城市体校联合创始人</h3>
+            <p>进入城市运动、体验与社群共建网络。</p>
+            <abbr title="Double Young">DY</abbr>
+          </article>
+          <article class="identity-row">
+            <span class="ordinal">02 / CORE</span>
+            <h3>「莫沃斯『记路家』联合发起人」</h3>
+            <p>参与路线、内容、活动与品牌生态的共同发起。</p>
+            <abbr title="莫沃斯">MW</abbr>
+          </article>
+          <article class="identity-row">
+            <span class="ordinal">03 / PARTNER</span>
+            <h3>专属赛事品牌代言人</h3>
+            <p>获得博主代理、品牌合作与赛事内容共创机会。</p>
+            <abbr title="Brand Partner">BP</abbr>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefit-ledger" aria-labelledby="benefit-title">
+      <div class="page-shell">
+        <div class="section-head">
+          <p class="section-index">03 / BENEFITS</p>
+          <h2 id="benefit-title">五项跨界扶持，把热爱变成能力与可能。</h2>
+        </div>
+        <div class="benefit-rows">
+          <article class="benefit-row">
+            <span class="ordinal">01</span>
+            <div>
+              <h3>轻创业扶持计划</h3>
+              <p class="benefit-lead">分享热爱，也分享成长的回报。</p>
+            </div>
+            <p class="benefit-description">从第三期活动开始，每期邀约满 3 位新客户参加，本人即可免活动费参加当期活动；同时享受所邀新客户实付金额 10% 的分享奖励。</p>
+            <p class="benefit-note">免活动权益不限当期使用，仅限本人使用，不可折现。</p>
+          </article>
+          <article class="benefit-row">
+            <span class="ordinal">02</span>
+            <div>
+              <h3>专业成长扶持基金</h3>
+              <p class="benefit-lead">12,800 成长积分，为下一次突破加码。</p>
+            </div>
+            <p class="benefit-description">可用于单项体育认证、山野梦想家成长计划与指定后端产品及服务，按规则最高可抵扣对应费用的 50%。</p>
+            <p class="benefit-note">具体积分抵扣规则及使用细则，以官方公布为准。</p>
+          </article>
+          <article class="benefit-row">
+            <span class="ordinal">03</span>
+            <div>
+              <h3>发起人旅行素材补贴</h3>
+              <p class="benefit-lead">每一次出发，都是可持续的内容资产。</p>
+            </div>
+            <p class="benefit-description">成为「莫沃斯『记路家』联合发起人」后，每次自费参加官方活动，可获 ¥1,280 活动补贴，累计最多 10 次。</p>
+            <p class="benefit-note">补贴以直接抵扣活动费方式使用；同一期活动免费权益与补贴不可同时使用。</p>
+          </article>
+          <article class="benefit-row">
+            <span class="ordinal">04</span>
+            <div>
+              <h3>博主代理与品牌代言</h3>
+              <p class="benefit-lead">让表达力，走向更大的合作现场。</p>
+            </div>
+            <p class="benefit-description">获得产品库博主代理权与品牌代言人身份。参与活动、内容分享及品牌共建，可逐步提升博主等级，解锁更多产品资源与合作权益。</p>
+            <p class="benefit-note">不同等级对应的产品库资源及代理折扣，以官方规则为准。</p>
+          </article>
+          <article class="benefit-row">
+            <span class="ordinal">05</span>
+            <div>
+              <h3>专属活动与生态权益</h3>
+              <p class="benefit-lead">把山野，变成你生活中的长期坐标。</p>
+            </div>
+            <p class="benefit-description">赠送一次免活动费参与官方活动权益；莫沃斯「人生首野」全年不限次免费参加；享受亚健康生态周边产品专属折扣。</p>
+            <p class="benefit-note">免费活动权益仅限本人使用，不可折现。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="value-spread" aria-labelledby="value-title">
+      <div class="page-shell value-layout">
+        <div class="value-total">
+          <p class="section-index">04 / VALUE</p>
+          <p class="eyebrow" id="value-title">已量化权益价值</p>
+          <p class="value-figure">¥26,180+</p>
+          <p class="value-caption">以及持续增长的身份、内容与合作机会。</p>
+        </div>
+        <dl class="value-list">
+          <div class="value-item">
+            <dt>一次免活动费参与权益</dt>
+            <dd>¥6,980</dd>
+          </div>
+          <div class="value-item">
+            <dt>专业成长扶持基金（12,800 积分）</dt>
+            <dd>最高可抵 ¥6,400</dd>
+          </div>
+          <div class="value-item">
+            <dt>发起人旅行素材官方补贴</dt>
+            <dd>¥1,280 × 10</dd>
+          </div>
+          <div class="value-item">
+            <dt>品牌代言资格及博主代理权</dt>
+            <dd>价值不可估量</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="application-spread" aria-labelledby="application-title">
+      <div class="page-shell application-layout">
+        <p class="section-index">05 / APPLY</p>
+        <div class="application-copy">
+          <h2 id="application-title">寻找愿意重新出发的你。</h2>
+          <p>你不必先成为头部博主。只要愿意出发、记录、连接与共建，把山野中的真实体验带回城市。</p>
+        </div>
+        <ul class="criteria-list">
+          <li>想从城市生活中找回身体感受与真实体验的人</li>
+          <li>有表达欲、有内容能力，或正在成为博主、IP、主理人的人</li>
+          <li>希望将运动、旅行、文化与个人品牌结合的人</li>
+          <li>不甘于只参加活动，更想参与共建的人</li>
+        </ul>
+        <div class="application-action">
+          <p class="application-price"><span>PLAN FEE / 升级加入</span><strong>¥12,800</strong></p>
+          <a class="primary-cta" href="#">申请加入跨界成长计划</a>
+        </div>
+      </div>
+      <footer class="page-shell page-footer">
+        <p>DOUBLE YOUNG × 莫沃斯</p>
+        <p>从山野到城市 / 跨界成长计划 / 2026</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
